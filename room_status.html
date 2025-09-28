@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Management System - Room Status</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/room_status.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <button class="back-button" onclick="history.back()">← Back</button>
+            <h1>Hotel Management System - Admin Panel</h1>
+            <div class="welcome-user">
+                <span id="welcome-message">Welcome, Admin</span>
+                <button id="logout-btn" class="btn btn-danger">Logout</button>
+            </div>
+        </div>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="admin_home.html">Home</a></li>
+            <li><a href="admin_reservation.html">Reservation</a></li>
+            <li><a href="admin_billing.html">Billing</a></li>
+            <li><a href="admin_history.html">History</a></li>
+            <li><a href="room_status.html" class="active">Room Status</a></li>
+            <li><a href="admin_bookings.html">Bookings</a></li>
+            <li><a href="admin_support.html">Support/Feedback</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <div class="admin-header">
+            <h2>Room Status</h2>
+            <div class="status-summary">
+                <div class="status-item">
+                    <span class="label">Total Rooms:</span>
+                    <span id="total-rooms" class="value">50</span>
+                </div>
+                <div class="status-item">
+                    <span class="label">Available:</span>
+                    <span id="available-rooms" class="value available">15</span>
+                </div>
+                <div class="status-item">
+                    <span class="label">Occupied:</span>
+                    <span id="occupied-rooms" class="value occupied">30</span>
+                </div>
+                <div class="status-item">
+                    <span class="label">Maintenance:</span>
+                    <span id="maintenance-rooms" class="value maintenance">5</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="filters">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Search by room number" class="form-control">
+                <button id="search-btn" class="btn">Search</button>
+            </div>
+            <div class="filter-options">
+                <label for="room-type-filter">Room Type:</label>
+                <select id="room-type-filter" class="form-control">
+                    <option value="all">All Types</option>
+                    <option value="Standard Room">Standard</option>
+                    <option value="Deluxe Room">Deluxe</option>
+                    <option value="Executive Suite">Executive Suite</option>
+                    <option value="Family Room">Family</option>
+                </select>
+                
+                <label for="status-filter">Status:</label>
+                <select id="status-filter" class="form-control">
+                    <option value="all">All Status</option>
+                    <option value="available">Available</option>
+                    <option value="occupied">Occupied</option>
+                    <option value="maintenance">Maintenance</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="room-display">
+            <div class="floors-container">
+                <div class="floor-selector">
+                    <button class="floor-btn active" data-floor="1">Floor 1</button>
+                    <button class="floor-btn" data-floor="2">Floor 2</button>
+                    <button class="floor-btn" data-floor="3">Floor 3</button>
+                    <button class="floor-btn" data-floor="4">Floor 4</button>
+                    <button class="floor-btn" data-floor="5">Floor 5</button>
+                </div>
+                
+                <div class="floor-display">
+                    <div id="floor-rooms" class="rooms-grid">
+                        <!-- Rooms will be dynamically generated here -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="room-details card">
+                <h3>Room Details</h3>
+                <div id="no-room-selected" class="info-message">
+                    Click on a room to view details.
+                </div>
+                
+                <div id="room-info" class="hidden">
+                    <div class="room-header">
+                        <div class="room-number">Room <span id="detail-room-number">101</span></div>
+                        <div class="room-status"><span id="detail-status" class="available">Available</span></div>
+                    </div>
+                    
+                    <div class="room-content">
+                        <div class="detail-row">
+                            <div class="detail-item">
+                                <span class="label">Room Type:</span>
+                                <span id="detail-room-type">Standard Room</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Floor:</span>
+                                <span id="detail-floor">1</span>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-row">
+                            <div class="detail-item">
+                                <span class="label">Capacity:</span>
+                                <span id="detail-capacity">2 Guests</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Rate:</span>
+                                <span id="detail-rate">₹10,000/night</span>
+                            </div>
+                        </div>
+                        
+                        <div id="occupancy-details" class="detail-section hidden">
+                            <h4>Current Occupancy</h4>
+                            <div class="detail-row">
+                                <div class="detail-item">
+                                    <span class="label">Guest:</span>
+                                    <span id="detail-guest">John Smith</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">User ID:</span>
+                                    <span id="detail-user-id">USER789012</span>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-row">
+                                <div class="detail-item">
+                                    <span class="label">Check-in:</span>
+                                    <span id="detail-check-in">2025-08-15</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Check-out:</span>
+                                    <span id="detail-check-out">2025-08-20</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="room-actions">
+                        <button id="change-status-btn" class="btn">Change Status</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="status-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Change Room Status</h3>
+                    <span class="close-modal">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="new-status">New Status:</label>
+                        <select id="new-status" class="form-control">
+                            <option value="available">Available</option>
+                            <option value="occupied">Occupied</option>
+                            <option value="maintenance">Maintenance</option>
+                        </select>
+                    </div>
+                    <div id="maintenance-reason-group" class="form-group hidden">
+                        <label for="maintenance-reason">Maintenance Reason:</label>
+                        <textarea id="maintenance-reason" class="form-control" rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="save-status-btn" class="btn">Save Changes</button>
+                    <button id="cancel-status-btn" class="btn btn-secondary">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms & Conditions</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Connect With Us</h4>
+                <div class="social-links">
+                    <a href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.087"/></svg> WhatsApp: +91 98765 43210</a>
+                    <a href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-.904.732-1.636 1.636-1.636h.91L12 10.09l9.455-6.269h.909c.904 0 1.636.732 1.636 1.636Z"/></svg> Email: info@luxuryhotel.com</a>
+                    <a href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg> Call: +91 98765 43210</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Luxury Hotel Management System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/room_status.js"></script>
+</body>
+</html>

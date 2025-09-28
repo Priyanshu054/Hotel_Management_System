@@ -1,0 +1,62 @@
+/* Contact Page Styles */
+
+.contact-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.contact-section {
+    background: rgba(59, 130, 246, 0.1);
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.contact-section h3 {
+    color: #3b82f6;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.contact-section p {
+    color: #cbd5e1;
+    line-height: 1.6;
+}
+
+.contact-form {
+    background: rgba(59, 130, 246, 0.05);
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.contact-form h3 {
+    color: #3b82f6;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+    .contact-info {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .form-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .form-buttons .btn {
+        width: 200px;
+    }
+}

@@ -1,0 +1,152 @@
+/* Billing page specific styles */
+.active {
+    background-color: var(--primary-color);
+}
+
+h2 {
+    color: var(--text-color);
+    margin: 30px 0 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.alert {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    text-align: center;
+    color: var(--text-light);
+}
+
+.billing-table-container {
+    margin-bottom: 30px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+table th, table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+table th {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+}
+
+.status {
+    font-weight: bold;
+}
+
+.status.paid {
+    color: var(--success-color);
+}
+
+.status.unpaid {
+    color: var(--error-color);
+}
+
+.action-btn {
+    padding: 6px 12px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.action-btn:hover {
+    background-color: var(--secondary-color);
+}
+
+#bill-details {
+    max-width: 800px;
+    margin: 0 auto 40px;
+}
+
+.bill-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+.hotel-info {
+    text-align: right;
+}
+
+.hotel-info h4 {
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.customer-info {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+.customer-info h4, .billing-details h4 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.charges-table {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.charges-table th, .charges-table td {
+    padding: 8px;
+    border-bottom: 1px solid #ddd;
+}
+
+.charges-table th {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    font-weight: normal;
+}
+
+.total-section {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+}
+
+.total-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+}
+
+.grand-total {
+    font-size: 18px;
+    font-weight: bold;
+    padding-top: 10px;
+    margin-top: 10px;
+    border-top: 1px solid #ddd;
+}
+
+.bill-actions {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.btn-secondary {
+    margin-left: 10px;
+    background-color: var(--secondary-color);
+}
+
+.btn-secondary:hover {
+    background-color: var(--accent-color);
+}

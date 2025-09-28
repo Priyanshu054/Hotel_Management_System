@@ -1,0 +1,212 @@
+/* Admin History page specific styles */
+.active {
+    background-color: var(--primary-color);
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 30px 0 20px;
+}
+
+.admin-header h2 {
+    color: var(--text-color);
+    margin: 0;
+}
+
+.search-box {
+    display: flex;
+    gap: 10px;
+}
+
+.search-box input {
+    width: 250px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border-color);
+}
+
+.user-details {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.detail-item {
+    margin-right: 30px;
+    margin-bottom: 10px;
+}
+
+.detail-item .label {
+    font-weight: bold;
+    color: var(--text-light);
+}
+
+.filters {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    align-items: center;
+}
+
+.date-filter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.date-filter label {
+    white-space: nowrap;
+    color: var(--text-light);
+}
+
+.history-table-container {
+    overflow-x: auto;
+    margin-bottom: 30px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+table th, table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+table th {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+}
+
+tr:hover {
+    background-color: rgba(59, 130, 246, 0.1);
+    cursor: pointer;
+}
+
+.alert {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    color: var(--text-light);
+}
+
+/* Booking details styles */
+.details-header {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.details-section {
+    margin-bottom: 20px;
+}
+
+.details-section h4 {
+    color: var(--text-color);
+    margin-bottom: 10px;
+    border-bottom: 1px dashed var(--border-color);
+    padding-bottom: 5px;
+}
+
+.detail-row {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.detail-item .value {
+    font-weight: bold;
+}
+
+.paid {
+    color: var(--success-color);
+}
+
+.unpaid {
+    color: var(--error-color);
+}
+
+.completed {
+    color: var(--success-color);
+}
+
+.upcoming {
+    color: var(--secondary-color);
+}
+
+.cancelled {
+    color: var(--error-color);
+}
+
+.detail-actions {
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* Status colors */
+.status.paid, .status.completed {
+    color: var(--success-color);
+}
+
+.status.unpaid, .status.cancelled {
+    color: var(--error-color);
+}
+
+.status.upcoming {
+    color: var(--secondary-color);
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .admin-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .admin-header .search-box {
+        margin-top: 15px;
+        width: 100%;
+    }
+    
+    .search-box input {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .filters .search-box {
+        width: 100%;
+        margin-bottom: 15px;
+    }
+    
+    .detail-row {
+        flex-direction: column;
+    }
+    
+    .detail-item {
+        margin-right: 0;
+        margin-bottom: 15px;
+    }
+}

@@ -1,0 +1,156 @@
+/* History page specific styles */
+.active {
+    background-color: var(--primary-color);
+}
+
+h2 {
+    color: var(--text-color);
+    margin: 30px 0 20px;
+}
+
+.filters {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    align-items: center;
+}
+
+.search-box {
+    display: flex;
+    gap: 10px;
+    width: 50%;
+}
+
+.search-box input {
+    flex-grow: 1;
+}
+
+.date-filter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.date-filter label {
+    white-space: nowrap;
+    color: var(--text-light);
+}
+
+.history-table-container {
+    overflow-x: auto;
+    margin-bottom: 30px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+table th, table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+table th {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+}
+
+tr:hover {
+    background-color: rgba(59, 130, 246, 0.1);
+    cursor: pointer;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.alert {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    color: var(--text-light);
+}
+
+/* Booking details styles */
+.details-header {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.details-section {
+    margin-bottom: 20px;
+}
+
+.details-section h4 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    border-bottom: 1px dashed #ddd;
+    padding-bottom: 5px;
+}
+
+.detail-row {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.detail-item {
+    margin-right: 30px;
+    margin-bottom: 10px;
+    flex: 1;
+    min-width: 200px;
+}
+
+.detail-item .label {
+    display: block;
+    font-size: 14px;
+    color: var(--text-light);
+    margin-bottom: 5px;
+}
+
+.detail-item .value {
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+.paid {
+    color: var(--success-color);
+}
+
+.unpaid {
+    color: var(--error-color);
+}
+
+.detail-actions {
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .search-box {
+        width: 100%;
+        margin-bottom: 15px;
+    }
+    
+    .detail-row {
+        flex-direction: column;
+    }
+    
+    .detail-item {
+        margin-right: 0;
+    }
+}

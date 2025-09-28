@@ -1,0 +1,262 @@
+/* Login page specific styles */
+.login-card {
+    max-width: 500px;
+    margin: 80px auto;
+    padding: 40px;
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-header h2 {
+    color: var(--text-color);
+    margin-bottom: 10px;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.login-subtitle {
+    color: var(--text-light);
+    font-size: 1rem;
+    margin: 0;
+    opacity: 0.9;
+}
+
+/* Input with icon styling */
+.input-with-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 15px;
+    z-index: 2;
+    color: var(--text-light);
+    transition: color 0.3s ease;
+}
+
+.input-with-icon .form-control {
+    padding-left: 50px;
+}
+
+.input-with-icon:focus-within .input-icon {
+    color: var(--secondary-color);
+}
+
+/* Password container inside input-with-icon */
+.input-with-icon .password-container {
+    position: relative;
+    flex: 1;
+}
+
+.input-with-icon .password-container .form-control {
+    padding-right: 45px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-light);
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    transition: color 0.3s ease;
+    z-index: 3;
+}
+
+.password-toggle:hover {
+    color: var(--secondary-color);
+}
+
+/* Modern toggle switch for user type */
+.user-type {
+    margin: 20px 0;
+}
+
+.toggle-switch {
+    margin-top: 10px;
+}
+
+.toggle-switch input[type="radio"] {
+    display: none;
+}
+
+.toggle-container {
+    position: relative;
+    display: flex;
+    background: var(--input-bg);
+    border-radius: 12px;
+    padding: 4px;
+    border: 2px solid var(--border-color);
+    overflow: hidden;
+}
+
+.toggle-option {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+    color: var(--text-light);
+    font-weight: 500;
+    position: relative;
+    z-index: 2;
+}
+
+.toggle-option svg {
+    width: 18px;
+    height: 18px;
+}
+
+.toggle-option span {
+    font-size: 0.9rem;
+}
+
+.toggle-slider {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: calc(50% - 4px);
+    height: calc(100% - 8px);
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+    box-shadow: 0 2px 8px rgba(30, 64, 175, 0.3);
+}
+
+/* Toggle states */
+#customer-toggle:checked ~ .toggle-container .toggle-slider {
+    transform: translateX(0);
+}
+
+#admin-toggle:checked ~ .toggle-container .toggle-slider {
+    transform: translateX(100%);
+}
+
+#customer-toggle:checked ~ .toggle-container label[for="customer-toggle"] {
+    color: white;
+}
+
+#admin-toggle:checked ~ .toggle-container label[for="admin-toggle"] {
+    color: white;
+}
+
+.toggle-option:hover {
+    color: var(--text-color);
+}
+
+.form-buttons {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.btn {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    border: none;
+    padding: 14px 40px;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(30, 64, 175, 0.2);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(30, 64, 175, 0.3);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.register-link {
+    text-align: center;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+.register-link p {
+    margin: 0;
+    color: var(--text-light);
+}
+
+.register-link a {
+    color: var(--secondary-color);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.register-link a:hover {
+    color: var(--accent-color);
+    text-decoration: underline;
+}
+
+/* Enhanced field error styling */
+.field-error {
+    color: var(--error-color);
+    font-size: 0.85rem;
+    margin-top: 5px;
+    display: none;
+    background-color: rgba(239, 68, 68, 0.1);
+    padding: 8px 12px;
+    border-radius: 4px;
+    border-left: 3px solid var(--error-color);
+}
+
+.field-error.show {
+    display: block;
+    animation: slideInDown 0.3s ease-out;
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .login-card {
+        margin: 40px auto;
+        padding: 30px 20px;
+    }
+    
+    .login-header h2 {
+        font-size: 1.8rem;
+    }
+    
+    .toggle-option {
+        padding: 10px 15px;
+        gap: 6px;
+    }
+    
+    .toggle-option span {
+        font-size: 0.85rem;
+    }
+}

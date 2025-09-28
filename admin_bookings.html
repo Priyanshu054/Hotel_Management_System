@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Management System - Admin Bookings</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/admin_bookings.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <button class="back-button" onclick="history.back()">← Back</button>
+            <h1>Hotel Management System - Admin Panel</h1>
+            <div class="welcome-user">
+                <span id="welcome-message">Welcome, Admin</span>
+                <button id="logout-btn" class="btn btn-danger">Logout</button>
+            </div>
+        </div>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="admin_home.html">Home</a></li>
+            <li><a href="admin_reservation.html">Reservation</a></li>
+            <li><a href="admin_billing.html">Billing</a></li>
+            <li><a href="admin_history.html">History</a></li>
+            <li><a href="room_status.html">Room Status</a></li>
+            <li><a href="admin_bookings.html" class="active">Bookings</a></li>
+            <li><a href="admin_support.html">Support/Feedback</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <div class="admin-header">
+            <h2>Bookings Management</h2>
+            <div class="filter-controls">
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Search by booking ID, user ID, or room" class="form-control">
+                    <button id="search-btn" class="btn">Search</button>
+                </div>
+                <div class="filter-options">
+                    <select id="status-filter" class="form-control">
+                        <option value="all">All Statuses</option>
+                        <option value="upcoming">Upcoming</option>
+                        <option value="current">Current</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                    <select id="date-filter" class="form-control">
+                        <option value="all">All Dates</option>
+                        <option value="today">Today</option>
+                        <option value="tomorrow">Tomorrow</option>
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+        <div class="bookings-table-container">
+            <table id="bookings-table">
+                <thead>
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>User ID</th>
+                        <th>Guest Name</th>
+                        <th>Room</th>
+                        <th>Check-in</th>
+                        <th>Check-out</th>
+                        <th>Nights</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="bookings-list">
+                    <!-- Will be populated dynamically -->
+                </tbody>
+            </table>
+            <div id="no-bookings-message" class="alert hidden">
+                No bookings found matching your criteria.
+            </div>
+        </div>
+        
+        <div class="pagination">
+            <button id="prev-page" class="btn btn-small">&lt; Previous</button>
+            <span id="page-info">Page 1 of 1</span>
+            <button id="next-page" class="btn btn-small">Next &gt;</button>
+        </div>
+        
+        <div class="action-buttons">
+            <button id="new-booking-btn" class="btn">Create New Booking</button>
+            <button id="export-list-btn" class="btn btn-secondary">Export List</button>
+        </div>
+    </div>
+    
+    <!-- Booking Details Modal -->
+    <div id="booking-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Booking Details</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="booking-header">
+                    <div class="booking-id">
+                        Reservation #<span id="detail-booking-id"></span>
+                    </div>
+                    <div class="booking-status">
+                        <span id="detail-status"></span>
+                    </div>
+                </div>
+                
+                <div class="booking-details">
+                    <div class="detail-section">
+                        <h4>Guest Information</h4>
+                        <div class="detail-row">
+                            <div class="detail-item">
+                                <span class="label">User ID:</span>
+                                <span id="detail-user-id" class="value"></span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Guest Name:</span>
+                                <span id="detail-guest-name" class="value"></span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Contact:</span>
+                                <span id="detail-contact" class="value"></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h4>Room Information</h4>
+                        <div class="detail-row">
+                            <div class="detail-item">
+                                <span class="label">Room Type:</span>
+                                <span id="detail-room-type" class="value"></span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Room Number:</span>
+                                <span id="detail-room-number" class="value"></span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Rate:</span>
+                                <span id="detail-rate" class="value"></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h4>Stay Information</h4>
+                        <div class="detail-row">
+                            <div class="detail-item">
+                                <span class="label">Check-in:</span>
+                                <span id="detail-check-in" class="value"></span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Check-out:</span>
+                                <span id="detail-check-out" class="value"></span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Nights:</span>
+                                <span id="detail-nights" class="value"></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h4>Booking Information</h4>
+                        <div class="detail-row">
+                            <div class="detail-item">
+                                <span class="label">Booking Date:</span>
+                                <span id="detail-booking-date" class="value"></span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Total Price:</span>
+                                <span id="detail-total-price" class="value"></span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Payment Status:</span>
+                                <span id="detail-payment-status" class="value"></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h4>Booking Notes</h4>
+                        <div class="detail-row">
+                            <textarea id="booking-notes" class="form-control" rows="3" placeholder="Add notes about this booking..."></textarea>
+                            <button id="save-notes-btn" class="btn btn-small">Save Notes</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="button-group left">
+                    <button id="cancel-booking-btn" class="btn btn-danger">Cancel Booking</button>
+                    <button id="modify-booking-btn" class="btn">Modify Booking</button>
+                </div>
+                <div class="button-group right">
+                    <a id="view-bill-link" href="#" class="btn">View Bill</a>
+                    <button id="close-detail-btn" class="btn btn-secondary">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Status Change Modal -->
+    <div id="status-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Change Booking Status</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>You are about to change the status of reservation <strong id="status-booking-id"></strong>.</p>
+                <div class="form-group">
+                    <label for="new-status">New Status:</label>
+                    <select id="new-status" class="form-control">
+                        <option value="confirmed">Confirmed</option>
+                        <option value="checked_in">Checked In</option>
+                        <option value="checked_out">Checked Out</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <div id="cancellation-reason-group" class="form-group hidden">
+                    <label for="cancellation-reason">Reason for Cancellation:</label>
+                    <textarea id="cancellation-reason" class="form-control" rows="3"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="confirm-status-btn" class="btn">Confirm Change</button>
+                <button id="cancel-status-btn" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal hidden">
+        <div class="modal-content success-content">
+            <div class="success-icon">✓</div>
+            <h3 id="success-title">Success!</h3>
+            <p id="success-message">Operation completed successfully.</p>
+            <button id="ok-btn" class="btn">OK</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms & Conditions</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Connect With Us</h4>
+                <div class="social-links">
+                    <a href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.087"/></svg> WhatsApp: +91 98765 43210</a>
+                    <a href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-.904.732-1.636 1.636-1.636h.91L12 10.09l9.455-6.269h.909c.904 0 1.636.732 1.636 1.636Z"/></svg> Email: info@luxuryhotel.com</a>
+                    <a href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg> Call: +91 98765 43210</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Luxury Hotel Management System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/admin_bookings.js"></script>
+</body>
+</html>
